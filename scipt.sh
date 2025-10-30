@@ -182,7 +182,7 @@ install_flutter() {
     return
   fi
 
-  git clone https://github.com/flutter/flutter.git -b stable $HOME/flutter
+  git clone https://github.com/flutter/flutter.git -b stable $DEV_ENV_DIR/flutter
 
   log_info "Flutter SDK installed successfully."
 }
@@ -194,7 +194,7 @@ install_flutter() {
 install_android_sdk() {
   log_info "Installing Android SDK..."
 
-  export ANDROID_HOME=$HOME/Android/Sdk
+  export ANDROID_HOME=$DEV_ENV_DIR/android-sdk
   mkdir -p $ANDROID_HOME
 
   # Get the latest command line tools URL
@@ -292,9 +292,10 @@ setup_environment() {
   # Add environment variables to profile file
   echo '' >> $PROFILE_FILE
   echo '# Flutter and Android SDK' >> $PROFILE_FILE
-  echo "export FLUTTER_HOME=$HOME/flutter" >> $PROFILE_FILE
+  echo "export DEV_ENV_DIR=$DEV_ENV_DIR" >> $PROFILE_FILE
+  echo "export FLUTTER_HOME=$DEV_ENV_DIR/flutter" >> $PROFILE_FILE
   echo 'export PATH=$FLUTTER_HOME/bin:$PATH' >> $PROFILE_FILE
-  echo "export ANDROID_HOME=$HOME/Android/Sdk" >> $PROFILE_FILE
+  echo "export ANDROID_HOME=$DEV_ENV_DIR/android-sdk" >> $PROFILE_FILE
   echo 'export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH' >> $PROFILE_FILE
   echo 'export PATH=$ANDROID_HOME/platform-tools:$PATH' >> $PROFILE_FILE
   echo "export JAVA_HOME=$JAVA_HOME" >> $PROFILE_FILE

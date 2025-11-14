@@ -64,7 +64,7 @@ main() {
     # freedesktop.org and systemd
     . /etc/os-release
     OS=$NAME
-    VER=$VERSION_ID
+    VER=${VERSION_ID:-}
   elif type lsb_release >/dev/null 2>&1; then
     # linuxbase.org
     OS=$(lsb_release -si)
@@ -97,7 +97,7 @@ main() {
     "Ubuntu" | "Debian")
       install_dependencies_debian
       ;;
-    "Arch Linux")
+    "Arch Linux" | "Manjaro Linux")
       install_dependencies_arch
       ;;
     "Fedora")
@@ -237,7 +237,7 @@ install_waydroid() {
             sudo apt install -y curl
             curl -sS https://raw.githubusercontent.com/waydroid/waydroid/main/tools/install.sh | sudo bash
             ;;
-        "Arch Linux")
+        "Arch Linux" | "Manjaro Linux")
             yay -S waydroid
             ;;
         "Fedora")
